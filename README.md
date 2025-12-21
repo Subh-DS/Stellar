@@ -82,6 +82,10 @@ This project demonstrates the implementation of a full-stack decentralized appli
 4. **Open in browser**
    ```
    http://localhost:3000
+5. **For Network**
+   http://10.4.4.12:3000
+
+
    ```
 
 ---
