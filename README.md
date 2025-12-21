@@ -91,8 +91,8 @@ This project demonstrates the implementation of a full-stack decentralized appli
 
 The application is deployed on **Vercel** for fast and reliable access.
 ```
-🔗 **Live Demo:**
-https://stellar-gamma-eight.vercel.app/
+
+https://stellar-gamma-eight.vercel.app
 ```
 Feel free to explore the features and functionality of the project.
 
