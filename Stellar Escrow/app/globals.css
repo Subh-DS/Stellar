@@ -1,0 +1,787 @@
+@import "tailwindcss";
+
+/*
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║                    STELLAR ESCROW                                ║
+  ║         🌌 Dark Crypto Theme - Blockchain Native Design          ║
+  ╚══════════════════════════════════════════════════════════════════╝
+*/
+
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN TOKENS - Dark Crypto Theme
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  /* Base colors - Deep dark backgrounds */
+  --bg: 10 10 20;
+  --bg-secondary: 15 15 30;
+  --panel: 18 18 35;
+  --panel-elevated: 25 25 50;
+  --text: 240 240 255;
+  --text-secondary: 180 180 210;
+  --muted: 120 120 160;
+  --border: 45 45 80;
+  --border-bright: 70 70 130;
+
+  /* Neon Accent Colors */
+  --accent: 0 240 255; /* Cyan neon */
+  --accent-2: 180 100 255; /* Purple neon */
+  --accent-3: 255 100 200; /* Pink neon */
+  --accent-green: 0 255 150; /* Green neon */
+  --accent-orange: 255 150 50; /* Orange neon */
+  --accent-yellow: 255 230 0; /* Yellow neon */
+
+  /* Stellar brand colors */
+  --stellar-blue: 30 144 255;
+  --stellar-purple: 138 43 226;
+
+  /* Glow effects */
+  --glow-cyan: 0 0 30px rgba(0, 240, 255, 0.4);
+  --glow-purple: 0 0 30px rgba(180, 100, 255, 0.4);
+  --glow-green: 0 0 30px rgba(0, 255, 150, 0.4);
+  --glow-pink: 0 0 30px rgba(255, 100, 200, 0.4);
+
+  /* Role-specific colors */
+  --client-primary: 180 100 255;
+  --freelancer-primary: 0 240 255;
+
+  /* Success/Warning/Error */
+  --success: 0 255 150;
+  --warning: 255 200 50;
+  --error: 255 80 100;
+
+  /* Shadows */
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 40px rgba(0, 240, 255, 0.15);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   THEME EXPORT (Tailwind v4)
+   ═══════════════════════════════════════════════════════════════════ */
+@theme inline {
+  --color-app-bg: rgb(var(--bg));
+  --color-app-panel: rgb(var(--panel));
+  --color-app-panel-elevated: rgb(var(--panel-elevated));
+  --color-app-text: rgb(var(--text));
+  --color-app-muted: rgb(var(--muted));
+  --color-app-border: rgb(var(--border));
+
+  --color-accent: rgb(var(--accent));
+  --color-accent-2: rgb(var(--accent-2));
+  --color-accent-3: rgb(var(--accent-3));
+
+  --color-client-primary: rgb(var(--client-primary));
+  --color-freelancer-primary: rgb(var(--freelancer-primary));
+
+  --color-success: rgb(var(--success));
+  --color-warning: rgb(var(--warning));
+  --color-error: rgb(var(--error));
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   GLOBAL STYLES
+   ═══════════════════════════════════════════════════════════════════ */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CRYPTO BACKGROUND PATTERNS
+   ═══════════════════════════════════════════════════════════════════ */
+.bg-grid {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: -1px -1px;
+}
+
+.bg-gradient-radial {
+  background: 
+    radial-gradient(ellipse 100% 80% at 50% -30%, rgba(0, 240, 255, 0.15), transparent 60%),
+    radial-gradient(ellipse 80% 60% at 80% 120%, rgba(180, 100, 255, 0.10), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 20% 100%, rgba(255, 100, 200, 0.08), transparent 50%),
+    rgb(var(--bg));
+}
+
+/* Animated floating particles effect */
+.bg-particles {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-particles::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(0, 240, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(180, 100, 255, 0.2), transparent),
+    radial-gradient(2px 2px at 50px 160px, rgba(0, 255, 150, 0.2), transparent),
+    radial-gradient(2px 2px at 90px 40px, rgba(0, 240, 255, 0.2), transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(180, 100, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 160px 120px, rgba(255, 100, 200, 0.2), transparent);
+  background-size: 200px 200px;
+  animation: particles 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes particles {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-200px); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   GLASSMORPHISM CARDS - Crypto Style
+   ═══════════════════════════════════════════════════════════════════ */
+.glass {
+  background: rgba(25, 25, 50, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(70, 70, 130, 0.5);
+  box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.glass-strong {
+  background: linear-gradient(135deg, rgba(30, 30, 60, 0.9), rgba(20, 20, 45, 0.95));
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(100, 100, 180, 0.3);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(25, 25, 55, 0.8), rgba(18, 18, 40, 0.9));
+  border: 1px solid rgba(70, 70, 130, 0.4);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   NEON GLOW EFFECTS
+   ═══════════════════════════════════════════════════════════════════ */
+.glow-cyan {
+  box-shadow: var(--glow-cyan), var(--shadow);
+}
+
+.glow-purple {
+  box-shadow: var(--glow-purple), var(--shadow);
+}
+
+.glow-green {
+  box-shadow: var(--glow-green), var(--shadow);
+}
+
+.glow-pink {
+  box-shadow: var(--glow-pink), var(--shadow);
+}
+
+.glow-text {
+  color: rgb(var(--accent));
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 30px rgba(0, 240, 255, 0.3);
+}
+
+.glow-text-purple {
+  color: rgb(var(--accent-2));
+  text-shadow: 0 0 10px rgba(180, 100, 255, 0.5), 0 0 30px rgba(180, 100, 255, 0.3);
+}
+
+.border-glow {
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: var(--shadow), 0 0 15px rgba(0, 240, 255, 0.15);
+}
+
+.border-glow-purple {
+  border: 1px solid rgba(180, 100, 255, 0.4);
+  box-shadow: var(--shadow), 0 0 15px rgba(180, 100, 255, 0.15);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BUTTONS - Crypto Neon Style
+   ═══════════════════════════════════════════════════════════════════ */
+.btn-gradient {
+  background: linear-gradient(135deg, rgb(var(--accent)) 0%, rgb(var(--accent-2)) 100%);
+  color: rgb(var(--bg));
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 40px rgba(180, 100, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-gradient::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.5), 0 0 60px rgba(180, 100, 255, 0.3);
+}
+
+.btn-gradient:hover::before {
+  left: 100%;
+}
+
+.btn-gradient:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background: transparent;
+  color: rgb(var(--accent));
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  border: 1.5px solid rgba(0, 240, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-outline:hover {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgb(var(--accent));
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.btn-cyber {
+  background: transparent;
+  color: rgb(var(--accent));
+  font-weight: 700;
+  padding: 0.75rem 2rem;
+  border: 2px solid rgb(var(--accent));
+  position: relative;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: all 0.3s ease;
+}
+
+.btn-cyber::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: rgba(0, 240, 255, 0.1);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.btn-cyber:hover {
+  background: rgba(0, 240, 255, 0.2);
+  box-shadow: var(--glow-cyan);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CARD COMPONENTS - Futuristic
+   ═══════════════════════════════════════════════════════════════════ */
+.card-futuristic {
+  background: linear-gradient(145deg, rgba(25, 25, 55, 0.8), rgba(15, 15, 35, 0.9));
+  border: 1px solid rgba(70, 70, 130, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.card-futuristic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(var(--accent)), rgb(var(--accent-2)), transparent);
+  opacity: 0.5;
+}
+
+.card-futuristic::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.03), transparent 50%);
+  pointer-events: none;
+}
+
+.card-futuristic:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+.card-futuristic:hover::before {
+  opacity: 1;
+}
+
+/* Holographic card effect */
+.card-holo {
+  background: linear-gradient(145deg, rgba(25, 25, 55, 0.9), rgba(15, 15, 35, 0.95));
+  border: 1px solid transparent;
+  border-image: linear-gradient(135deg, rgba(0, 240, 255, 0.5), rgba(180, 100, 255, 0.5), rgba(255, 100, 200, 0.5)) 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-holo::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(0, 240, 255, 0.1) 60deg,
+    transparent 120deg,
+    rgba(180, 100, 255, 0.1) 180deg,
+    transparent 240deg,
+    rgba(255, 100, 200, 0.1) 300deg,
+    transparent 360deg
+  );
+  animation: holo-rotate 10s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes holo-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   INPUT FIELDS - Crypto Style
+   ═══════════════════════════════════════════════════════════════════ */
+.input-futuristic {
+  background: rgba(15, 15, 35, 0.8);
+  border: 1.5px solid rgba(70, 70, 130, 0.5);
+  border-radius: var(--radius);
+  padding: 0.875rem 1rem;
+  color: rgb(var(--text));
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.input-futuristic:focus {
+  outline: none;
+  border-color: rgb(var(--accent));
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2), inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.input-futuristic::placeholder {
+  color: rgb(var(--muted));
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ANIMATIONS - Enhanced
+   ═══════════════════════════════════════════════════════════════════ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(0, 240, 255, 0.5), 0 0 60px rgba(180, 100, 255, 0.3);
+  }
+}
+
+@keyframes neon-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.8), 0 0 40px rgba(0, 240, 255, 0.5), 0 0 60px rgba(0, 240, 255, 0.3);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-neon-flicker {
+  animation: neon-flicker 5s infinite;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Staggered animations */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   STATUS BADGES - Neon Style
+   ═══════════════════════════════════════════════════════════════════ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.badge-funded {
+  background: rgba(0, 240, 255, 0.15);
+  color: rgb(var(--accent));
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.badge-active {
+  background: rgba(180, 100, 255, 0.15);
+  color: rgb(var(--accent-2));
+  border: 1px solid rgba(180, 100, 255, 0.4);
+  box-shadow: 0 0 10px rgba(180, 100, 255, 0.2);
+}
+
+.badge-completed {
+  background: rgba(0, 255, 150, 0.15);
+  color: rgb(var(--success));
+  border: 1px solid rgba(0, 255, 150, 0.4);
+  box-shadow: 0 0 10px rgba(0, 255, 150, 0.2);
+}
+
+.badge-submitted {
+  background: rgba(255, 200, 50, 0.15);
+  color: rgb(var(--warning));
+  border: 1px solid rgba(255, 200, 50, 0.4);
+  box-shadow: 0 0 10px rgba(255, 200, 50, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PROGRESS BAR - Neon
+   ═══════════════════════════════════════════════════════════════════ */
+.progress-bar {
+  height: 8px;
+  background: rgba(30, 30, 60, 0.8);
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid rgba(70, 70, 130, 0.3);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent-2)));
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  position: relative;
+}
+
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: progress-shine 2s ease-in-out infinite;
+}
+
+@keyframes progress-shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   STAT CARDS - Crypto Enhanced
+   ═══════════════════════════════════════════════════════════════════ */
+.stat-card {
+  background: linear-gradient(145deg, rgba(25, 25, 55, 0.8), rgba(15, 15, 35, 0.9));
+  border: 1px solid rgba(70, 70, 130, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--accent-2)));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.stat-card:hover {
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: var(--shadow-md), 0 0 20px rgba(0, 240, 255, 0.1);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  position: relative;
+}
+
+.stat-card-icon.cyan {
+  background: rgba(0, 240, 255, 0.15);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.stat-card-icon.purple {
+  background: rgba(180, 100, 255, 0.15);
+  border: 1px solid rgba(180, 100, 255, 0.3);
+}
+
+.stat-card-icon.green {
+  background: rgba(0, 255, 150, 0.15);
+  border: 1px solid rgba(0, 255, 150, 0.3);
+}
+
+.stat-card-icon.orange {
+  background: rgba(255, 150, 50, 0.15);
+  border: 1px solid rgba(255, 150, 50, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   CRYPTO PRICE TICKER STYLE
+   ═══════════════════════════════════════════════════════════════════ */
+.price-up {
+  color: rgb(var(--success));
+  text-shadow: 0 0 10px rgba(0, 255, 150, 0.3);
+}
+
+.price-down {
+  color: rgb(var(--error));
+  text-shadow: 0 0 10px rgba(255, 80, 100, 0.3);
+}
+
+.crypto-value {
+  font-family: var(--font-geist-mono), monospace;
+  letter-spacing: 0.02em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BLOCKCHAIN TRANSACTION STYLE
+   ═══════════════════════════════════════════════════════════════════ */
+.tx-hash {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875rem;
+  color: rgb(var(--accent));
+  background: rgba(0, 240, 255, 0.1);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+.wallet-address {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875rem;
+  color: rgb(var(--text-secondary));
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SCROLLBAR - Cyber Style
+   ═══════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.3), rgba(180, 100, 255, 0.3));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.5), rgba(180, 100, 255, 0.5));
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════ */
+.text-gradient {
+  background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-rainbow {
+  background: linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2)), rgb(var(--accent-3)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient {
+  border: 2px solid transparent;
+  background: linear-gradient(rgb(var(--panel)), rgb(var(--panel))), 
+              linear-gradient(135deg, rgb(var(--accent)), rgb(var(--accent-2)));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* Scan line overlay effect */
+.scan-lines {
+  position: relative;
+}
+
+.scan-lines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   NETWORK STATUS INDICATOR
+   ═══════════════════════════════════════════════════════════════════ */
+.network-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 255, 150, 0.1);
+  border: 1px solid rgba(0, 255, 150, 0.3);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(var(--success));
+}
+
+.network-status .dot {
+  width: 8px;
+  height: 8px;
+  background: rgb(var(--success));
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { 
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(0, 255, 150, 0.5);
+  }
+  50% { 
+    opacity: 0.8;
+    box-shadow: 0 0 0 4px rgba(0, 255, 150, 0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
