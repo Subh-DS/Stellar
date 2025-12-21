@@ -82,11 +82,23 @@ This project demonstrates the implementation of a full-stack decentralized appli
 4. **Open in browser**
    ```
    http://localhost:3000
-5. **For Network**
-   http://10.4.4.12:3000
 
 
-   ```
+   ```## 
+5.**Deployment**
+
+
+
+The application is deployed on **Vercel** for fast and reliable access.
+```
+🔗 **Live Demo:**
+https://stellar-gamma-eight.vercel.app/
+```
+Feel free to explore the features and functionality of the project.
+
+
+
+
 
 ---
 
