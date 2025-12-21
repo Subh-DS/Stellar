@@ -2,7 +2,7 @@
 
 A decentralized freelance marketplace built on the **Stellar Blockchain**, featuring secure escrow payments, transparent job management, and blockchain-based transactions.
 
-## 📚 University Project - 2024
+## 📚 Our Product
 
 This project demonstrates the implementation of a full-stack decentralized application (dApp) using modern web technologies and blockchain integration.
 
